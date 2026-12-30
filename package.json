@@ -1,0 +1,66 @@
+{
+  "name": "lilt",
+  "version": "1.0.0",
+  "description": "Lilt — a desktop music player with a frosted black shell, refracted ambient light, and a fullscreen lyrics player.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "keywords": [
+    "electron",
+    "lilt",
+    "music",
+    "frameless"
+  ],
+  "author": "Lilt",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.lilt.desktop",
+    "productName": "Lilt",
+    "copyright": "Copyright © 2026 Lilt",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "styles.css",
+      "renderer.js",
+      "automix.js",
+      "lib/**/*",
+      "assets/lilt-icon.png",
+      "assets/lilt-mark.png",
+      "assets/lilt-wordmark.png",
+      "assets/lilt-mark-flat.svg",
+      "assets/lilt-wordmark-flat.svg"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/lilt-icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lilt",
+      "uninstallDisplayName": "Lilt",
+      "artifactName": "Lilt-Setup-${version}.${ext}"
+    }
+  }
+}

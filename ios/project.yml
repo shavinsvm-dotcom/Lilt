@@ -1,0 +1,73 @@
+name: Lilt
+options:
+  bundleIdPrefix: com.lilt
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  Lilt:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Lilt
+        excludes:
+          - Info.plist
+    info:
+      path: Lilt/Info.plist
+      properties:
+        CFBundleDisplayName: Lilt
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIBackgroundModes:
+          - audio
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lilt.ios
+        PRODUCT_NAME: Lilt
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+  LiltTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: LiltTests
+    dependencies:
+      - target: Lilt
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lilt.ios.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Lilt.app/Lilt"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  Lilt:
+    build:
+      targets:
+        Lilt: all
+        LiltTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - LiltTests
+    archive:
+      config: Release

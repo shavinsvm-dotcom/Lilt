@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.log
+.freebuff/
+.cloud-attachments/
+ios/Lilt/Info.plist
+ios/Lilt.xcodeproj/
+ios/build/
+ios/build-device/
